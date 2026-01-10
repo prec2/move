@@ -9,7 +9,7 @@ body {
     color: #fff;
     font-family: 'Crimson Text', serif;
     height: 100vh;
-    overflow: auto; /* Changed from hidden to auto for scrolling */
+    overflow: auto;
     cursor: none;
     position: relative;
     min-height: 100vh;
@@ -19,7 +19,7 @@ body {
     position: fixed;
     bottom: 40px;
     left: 40px;
-    font-size: 1.8rem;
+    font-size: clamp(1.2rem, 2vw, 1.8rem); /* Responsive font */
     font-style: italic;
     color: rgba(255, 255, 255, 0.15);
     transform: rotate(-90deg) translateX(-100%);
@@ -31,36 +31,39 @@ body {
 }
 
 .container {
-    max-width: 800px;
+    max-width: min(90%, 800px); /* More flexible width */
     margin: 0 auto;
-    padding: 40px 20px; /* Reduced padding */
-    opacity: 0; /* Start invisible */
-    transition: opacity 0.5s ease-in-out; /* Faster transition */
+    padding: clamp(20px, 5vh, 40px) clamp(15px, 3vw, 20px);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out; /* Faster transition */
     position: relative;
     z-index: 2;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content vertically */
 }
 
 .container.visible {
-    opacity: 1; /* Show when visible class added */
+    opacity: 1;
 }
 
 .stanza {
-    margin-bottom: 40px; /* Reduced margin */
-    line-height: 1.6;
+    margin-bottom: clamp(20px, 4vh, 40px); /* Responsive spacing */
+    line-height: 1.5;
 }
 
 .stanza p {
-    font-size: 1.1rem; /* Reduced font size */
-    margin-bottom: 10px;
-    padding-left: 15px;
+    font-size: clamp(0.95rem, 2vw, 1.1rem); /* Fully responsive font */
+    margin-bottom: 8px;
+    padding-left: 12px;
     border-left: 1px solid rgba(255, 255, 255, 0.2);
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     opacity: 1;
 }
 
 .stanza p:hover {
-    transform: translateX(5px);
+    transform: translateX(3px);
     border-left-color: rgba(255, 255, 255, 0.6);
 }
 
@@ -82,67 +85,69 @@ body {
     font-style: italic;
 }
 
-/* Cursor trail - simplified */
+/* Simple cursor */
 .cursor-dot {
     position: fixed;
-    width: 8px;
-    height: 8px;
-    background-color: rgba(255, 255, 255, 0.9);
+    width: 6px;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.8);
     border-radius: 50%;
     pointer-events: none;
     z-index: 10000;
     mix-blend-mode: difference;
-    transition: transform 0.1s ease;
+    transition: transform 0.05s ease;
+    opacity: 0;
 }
 
-/* Fade-out animation */
-.fade-out {
-    animation: fadeOut 0.8s forwards;
-}
-
-@keyframes fadeOut {
-    from { opacity: 1; }
-    to { opacity: 0; }
+body:hover .cursor-dot {
+    opacity: 1;
 }
 
 /* Responsive design */
-@media (max-width: 768px) {
-    .stanza p {
-        font-size: 1rem;
-        padding-left: 10px;
-    }
-    
-    .signature {
-        font-size: 1.4rem;
-        left: 20px;
-        bottom: 30px;
-    }
-    
-    .instructions {
-        right: 20px;
-        bottom: 30px;
-        font-size: 0.8rem;
-    }
-    
+@media (max-height: 700px) {
     .container {
-        padding: 30px 15px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+        justify-content: flex-start; /* Don't center on short screens */
+    }
+    
+    .stanza {
+        margin-bottom: 15px;
+    }
+    
+    .stanza p {
+        margin-bottom: 5px;
+        font-size: 0.9rem;
     }
 }
 
 @media (max-width: 480px) {
-    .stanza p {
-        font-size: 0.95rem;
-    }
-    
     .signature {
-        font-size: 1.2rem;
         left: 15px;
         bottom: 20px;
+        font-size: 1rem;
     }
     
     .instructions {
         right: 15px;
         bottom: 20px;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
+    }
+    
+    .stanza p {
+        padding-left: 8px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+    .stanza p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+    
+    .container {
+        padding: 10px;
     }
 }
