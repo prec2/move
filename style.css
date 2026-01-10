@@ -9,9 +9,10 @@ body {
     color: #fff;
     font-family: 'Crimson Text', serif;
     height: 100vh;
-    overflow: hidden;
+    overflow: auto; /* Changed from hidden to auto for scrolling */
     cursor: none;
     position: relative;
+    min-height: 100vh;
 }
 
 .signature {
@@ -26,39 +27,41 @@ body {
     letter-spacing: 3px;
     user-select: none;
     z-index: 1;
+    pointer-events: none;
 }
 
 .container {
     max-width: 800px;
     margin: 0 auto;
-    padding: 80px 20px;
-    opacity: 1;
-    transition: opacity 2s ease-in-out;
+    padding: 40px 20px; /* Reduced padding */
+    opacity: 0; /* Start invisible */
+    transition: opacity 0.5s ease-in-out; /* Faster transition */
     position: relative;
     z-index: 2;
+    min-height: 100vh;
 }
 
-.container.fade-out {
-    opacity: 0;
+.container.visible {
+    opacity: 1; /* Show when visible class added */
 }
 
 .stanza {
-    margin-bottom: 60px;
-    line-height: 1.8;
+    margin-bottom: 40px; /* Reduced margin */
+    line-height: 1.6;
 }
 
 .stanza p {
-    font-size: 1.4rem;
-    margin-bottom: 12px;
-    padding-left: 20px;
-    border-left: 2px solid rgba(255, 255, 255, 0.3);
-    transition: all 0.5s ease;
+    font-size: 1.1rem; /* Reduced font size */
+    margin-bottom: 10px;
+    padding-left: 15px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
     opacity: 1;
 }
 
 .stanza p:hover {
-    transform: translateX(10px);
-    border-left-color: rgba(255, 255, 255, 0.8);
+    transform: translateX(5px);
+    border-left-color: rgba(255, 255, 255, 0.6);
 }
 
 .instructions {
@@ -70,6 +73,7 @@ body {
     color: rgba(255, 255, 255, 0.5);
     user-select: none;
     z-index: 3;
+    pointer-events: none;
 }
 
 .hint {
@@ -78,23 +82,34 @@ body {
     font-style: italic;
 }
 
-/* Custom cursor */
-.cursor-trail {
+/* Cursor trail - simplified */
+.cursor-dot {
     position: fixed;
-    width: 6px;
-    height: 6px;
-    background-color: rgba(255, 255, 255, 0.8);
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
     border-radius: 50%;
     pointer-events: none;
     z-index: 10000;
     mix-blend-mode: difference;
+    transition: transform 0.1s ease;
+}
+
+/* Fade-out animation */
+.fade-out {
+    animation: fadeOut 0.8s forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
 }
 
 /* Responsive design */
 @media (max-width: 768px) {
     .stanza p {
-        font-size: 1.2rem;
-        padding-left: 15px;
+        font-size: 1rem;
+        padding-left: 10px;
     }
     
     .signature {
@@ -106,5 +121,28 @@ body {
     .instructions {
         right: 20px;
         bottom: 30px;
+        font-size: 0.8rem;
+    }
+    
+    .container {
+        padding: 30px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stanza p {
+        font-size: 0.95rem;
+    }
+    
+    .signature {
+        font-size: 1.2rem;
+        left: 15px;
+        bottom: 20px;
+    }
+    
+    .instructions {
+        right: 15px;
+        bottom: 20px;
+        font-size: 0.7rem;
     }
 }
